@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<title>Tablet PRM  | 𝓦𝓪𝓿𝓮𝓡𝓟</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>PRM Tablet | 𝓦𝓪𝓿𝓮𝓡𝓟</h1>
+  <div id="ratownicy-status">
+    <span id="aktywni">Aktywni: 0</span>
+    <button onclick="setStatus('przerwa')">Przerwa</button>
+    <button onclick="setStatus('aktywny')">Aktywny</button>
+    <button onclick="setStatus('jedzie')">Jedzie na akcję</button>
+    <button onclick="setStatus('akcja')">Na akcji</button>
+  </div>
+</header>
+
+<nav>
+  <button onclick="showTab('pacjenci')">Pacjenci</button>
+  <button onclick="showTab('procedury')">Operacje/Zabiegi</button>
+  <button onclick="showTab('recepty')">Recepty</button>
+  <button onclick="showTab('leki')">Zestaw medyczny</button>
+</nav>
+
+<main>
+  <section id="pacjenci" class="tab">
+    <h2>Pacjenci</h2>
+    <form id="formPacjenci">
+      Imię: <input type="text" id="pImie" required>
+      Nazwisko: <input type="text" id="pNazwisko" required>
+      Data urodzenia: <input type="date" id="pData">
+      Inne info: <input type="text" id="pInfo">
+      <button type="submit">Dodaj pacjenta</button>
+    </form>
+    <ul id="listaPacjentow"></ul>
+  </section>
+
+  <section id="procedury" class="tab">
+    <h2>Operacje/Zabiegi</h2>
+    <form id="formProcedury">
+      Pacjent: <input type="text" id="procPacjent" required>
+      Opis: <input type="text" id="procOpis" required>
+      Data: <input type="date" id="procData">
+      <button type="submit">Dodaj procedurę</button>
+    </form>
+    <ul id="listaProcedur"></ul>
+  </section>
+
+  <section id="recepty" class="tab">
+    <h2>Recepty</h2>
+    <form id="formRecepty">
+      Pacjent: <input type="text" id="recPacjent" required>
+      Lek: <input type="text" id="recLek" required>
+      Dawka: <input type="text" id="recDawka" required>
+      Data: <input type="date" id="recData">
+      <button type="submit">Dodaj receptę</button>
+    </form>
+    <ul id="listaRecept"></ul>
+  </section>
+
+  <section id="leki" class="tab">
+    <h2>Zestaw medyczny</h2>
+    <form id="formLeki">
+      Nazwa: <input type="text" id="lekNazwa" required>
+      Ilość: <input type="number" id="lekIlosc" required>
+      Jednostka: <input type="text" id="lekJednostka">
+      <button type="submit">Dodaj lek</button>
+    </form>
+    <ul id="listaLekow"></ul>
+  </section>
+</main>
+
+<script src="main.js"></script>
+</body>
+</html>
